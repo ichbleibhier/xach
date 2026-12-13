@@ -1,0 +1,77 @@
+{
+ "_about": "one object, studio gradient, slow orbit and a gentle bob (the product shot of anything absurd)",
+ "_params": {
+  "shape": {
+   "default": "blob"
+  },
+  "color": {
+   "default": "#ffb347"
+  },
+  "material": {
+   "default": "clay"
+  },
+  "size": {
+   "default": 1.4
+  },
+  "light": {
+   "default": "bright"
+  },
+  "text": {
+   "default": ""
+  },
+  "bg": {
+   "default": "cyan"
+  }
+ },
+ "env": {
+  "preset": "{{bg}}"
+ },
+ "light": "{{light}}",
+ "camera": {
+  "pos": [
+   0,
+   -5.5,
+   1.4
+  ],
+  "target": [
+   0,
+   0,
+   0.5
+  ],
+  "move": "orbit",
+  "amount": 0.35,
+  "dof": 4
+ },
+ "objects": [
+  {
+   "name": "hero",
+   "shape": "{{shape}}",
+   "size": "{{size}}",
+   "at": [
+    0,
+    0,
+    0.5
+   ],
+   "material": "{{material}}",
+   "color": "{{color}}",
+   "text": "{{text}}"
+  }
+ ],
+ "anims": [
+  {
+   "obj": "hero",
+   "do": "bob",
+   "amount": 0.06,
+   "hz": 0.8
+  },
+  {
+   "obj": "hero",
+   "do": "rotate",
+   "by": [
+    0,
+    0,
+    40
+   ]
+  }
+ ]
+}

@@ -7,3 +7,9 @@ projects/*/audio/
 projects/*/build/
 projects/*/shots/
 projects/*/final*.mp4
+assets/polyhaven/
+assets/characters/*.blend
+assets/sets/
+assets/anims/
+projects/*/
+!projects/.gitkeep

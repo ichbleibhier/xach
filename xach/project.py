@@ -5,7 +5,9 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from .util import die, load_json
+from .util import ROOT, die, load_json
+
+TEMPLATES = ROOT / "templates"
 
 MOTIONS = {"push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down", "static", "orbit"}
 DEFAULT_VOICE = {"engine": "kokoro", "voice": "am_michael", "speed": 1.12}
@@ -81,13 +83,15 @@ def validate(data: dict) -> list:
             if not sid or sid in seen:
                 e.append(f"beat {bid}: shot id missing or duplicated ({sid})")
             seen.add(sid)
-            if not s.get("see"):
-                e.append(f"shot {sid}: 'see' (what is on screen) is empty")
+            if not (s.get("template") or s.get("scene") or s.get("file")):
+                e.append(f"shot {sid}: needs 'template' (+'with'), 'scene' or 'file'")
+            if s.get("template") and not (TEMPLATES / f"{s['template']}.json").exists():
+                e.append(f"shot {sid}: no template '{s['template']}' (python -m xach templates)")
             if s.get("motion", "push_in") not in MOTIONS:
                 e.append(f"shot {sid}: motion must be one of {sorted(MOTIONS)}")
-            for ref in re.findall(r"\{(\w+)\}", s.get("see", "")):
-                if ref not in chars:
-                    e.append(f"shot {sid}: {{{ref}}} is not in 'characters'")
+            for o in (s.get("scene") or {}).get("objects", []):
+                if isinstance(o, dict) and o.get("use") and o["use"] not in chars:
+                    e.append(f"shot {sid}: object uses '{o['use']}', which is not in 'characters'")
         for x in b.get("sfx", []):
             if "want" not in x and "sound" not in x:
                 e.append(f"beat {bid}: sfx entry needs 'want' (words) or 'sound' (earshot id)")

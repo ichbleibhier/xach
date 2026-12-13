@@ -1,0 +1,63 @@
+{
+ "_about": "realistic characters in a real set (assets/sets: classroom, kitchen, bathroom...) with Mixamo actions; wide or medium shot (more actors: with.add_objects)",
+ "_params": {
+  "set": {
+   "default": null
+  },
+  "character": {
+   "default": null
+  },
+  "action": {
+   "default": ""
+  },
+  "at": {
+   "default": [
+    0,
+    0,
+    0
+   ]
+  },
+  "cam_pos": {
+   "default": [
+    0.4,
+    -3.6,
+    1.55
+   ]
+  },
+  "cam_target": {
+   "default": [
+    0,
+    0,
+    1.25
+   ]
+  }
+ },
+ "env": {
+  "preset": "white"
+ },
+ "light": "bright",
+ "light_scale": 0.6,
+ "camera": {
+  "pos": "{{cam_pos}}",
+  "target": "{{cam_target}}",
+  "lens": 35,
+  "move": "push_in",
+  "amount": 0.12,
+  "dof": 4
+ },
+ "objects": [
+  {
+   "name": "room",
+   "shape": "set",
+   "file": "{{set}}"
+  },
+  {
+   "name": "actor",
+   "shape": "character",
+   "character": "{{character}}",
+   "action": "{{action}}",
+   "at": "{{at}}"
+  }
+ ],
+ "anims": []
+}

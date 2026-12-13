@@ -1,0 +1,4 @@
+{"name": "teacher", "gender": 0.0, "age": 0.6, "weight": 0.5, "muscle": 0.4, "height": 0.45,
+ "caucasian": 1.0, "african": 0.0, "asian": 0.0,
+ "skin": "middleage_caucasian_female", "hair": "bob02", "eyebrows": "eyebrow010",
+ "clothes": ["female_casualsuit01"], "rig": "mixamo"}

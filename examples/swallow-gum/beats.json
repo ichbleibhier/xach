@@ -1,0 +1,61 @@
+{
+  "slug": "swallow-gum",
+  "topic": "What if you swallowed 500 pieces of gum at once?",
+  "title": "What if you swallowed|500 pieces of gum?",
+  "voice": {"engine": "kokoro", "voice": "am_puck:0.6,am_michael:0.4", "speed": 1.15},
+  "music": "playful",
+  "censor": "captions",
+  "characters": {
+    "kevin": {"shape": "mannequin", "skin": "#e8b48f", "shirt": "#ff8a3d", "pants": "#2b2f3a"}
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "text": "This is Kevin, and Kevin just swallowed *500 pieces of gum* because some idiot online said it was a flex.",
+      "shots": [
+        {"id": "b1a", "template": "person", "with": {"shirt": "#ff8a3d", "prop_color": "#ff7ac8", "react": "bob"}},
+        {"id": "b1b", "template": "text_slam", "with": {"text": "500", "color": "#ff7ac8"}, "impact": true}
+      ]
+    },
+    {
+      "id": "b2",
+      "text": "The gum slides down his throat in one giant *pink turd-shaped* blob, and his stomach is like, what the hell is this.",
+      "shots": [
+        {"id": "b2a", "scene": {
+          "env": {"bg": "#05060a", "bg2": "#2a0d16"}, "light": "inside",
+          "camera": {"pos": [0, -7.5, 1.9], "target": [0, 0.3, 1.9], "move": "tilt_down", "amount": 0.35},
+          "objects": [
+            {"name": "throat", "shape": "tube", "points": [[0, 0.3, 3.2], [0.15, 0.3, 2.0], [0, 0.3, 0.6]], "radius": 0.45, "material": "organ", "color": "#d9546a"},
+            {"name": "gum", "shape": "capsule", "length": 1.2, "size": 0.55, "at": [0, -0.2, 2.6], "material": "glossy", "color": "#ff7ac8", "noise": 0.08}
+          ],
+          "anims": [{"obj": "gum", "do": "move", "to": [0.05, -0.2, 0.8], "ease": "in"}, {"obj": "gum", "do": "wobble", "amount": 0.1, "hz": 3}]
+        }},
+        {"id": "b2b", "template": "macro_inside", "with": {"thing_shape": "capsule", "thing_size": 0.6}, "impact": true}
+      ],
+      "sfx": [{"want": "a wet squishy slide", "at": 0.1}]
+    },
+    {
+      "id": "b3",
+      "text": "Stomach acid strong enough to melt metal attacks it. And does *absolutely nothing*. Gum base is basically rubber.",
+      "shots": [
+        {"id": "b3a", "template": "swarm_attack", "with": {"target_color": "#ff7ac8", "swarm_shape": "sphere", "swarm_color": "#d8ff3d", "motion": "orbit"}},
+        {"id": "b3b", "template": "versus", "with": {"left_label": "ACID", "left_color": "#d8ff3d", "right_label": "GUM", "right_color": "#ff7ac8", "right_shape": "blob", "right_size": 1.4}}
+      ]
+    },
+    {
+      "id": "b4",
+      "text": "Normally one piece just passes through. But 500 can glue together into a *massive plug*, and doctors have had to pull these out by hand.",
+      "shots": [
+        {"id": "b4a", "template": "hero_object", "with": {"shape": "blob", "color": "#ff7ac8", "material": "glossy", "size": 1.8}},
+        {"id": "b4b", "template": "explode", "with": {"shape": "blob", "color": "#ff7ac8", "when": 0.5}, "impact": true}
+      ]
+    },
+    {
+      "id": "b5",
+      "text": "So Kevin is fine. But Kevin is *never* taking advice from a guy named Big Chungus 69 ever again.",
+      "shots": [
+        {"id": "b5a", "template": "person", "with": {"shirt": "#ff8a3d", "pose": "arms_up", "react": "squash", "prop_shape": "sphere", "prop_size": 0.2}}
+      ]
+    }
+  ]
+}

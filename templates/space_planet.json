@@ -1,0 +1,82 @@
+{
+ "_about": "a planet (or the Earth, or a ball of something) in space with stars, optional moon, slow push",
+ "_params": {
+  "planet_color": {
+   "default": "#3d7bff"
+  },
+  "planet_material": {
+   "default": "clay"
+  },
+  "noise": {
+   "default": 0.04
+  },
+  "moon_color": {
+   "default": "#cfcfcf"
+  },
+  "moon_size": {
+   "default": 0.5
+  }
+ },
+ "env": {
+  "preset": "space"
+ },
+ "light": "space",
+ "camera": {
+  "pos": [
+   0,
+   -9,
+   1.0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "move": "push_in",
+  "amount": 0.2
+ },
+ "objects": [
+  {
+   "name": "planet",
+   "shape": "sphere",
+   "size": 3.0,
+   "material": "{{planet_material}}",
+   "color": "{{planet_color}}",
+   "noise": "{{noise}}",
+   "noise_scale": 0.6
+  },
+  {
+   "name": "moon",
+   "shape": "blob",
+   "size": "{{moon_size}}",
+   "at": [
+    1.9,
+    -1.2,
+    1.6
+   ],
+   "material": "rock",
+   "color": "{{moon_color}}",
+   "noise": 0.08
+  }
+ ],
+ "anims": [
+  {
+   "obj": "planet",
+   "do": "spin",
+   "by": [
+    0,
+    0,
+    25
+   ]
+  },
+  {
+   "obj": "moon",
+   "do": "move",
+   "by": [
+    -0.6,
+    0,
+    -0.2
+   ]
+  }
+ ]
+}

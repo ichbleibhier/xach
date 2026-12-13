@@ -1,0 +1,96 @@
+{
+ "_about": "a stylized clay person (built-in mannequin, or a model file) reacting next to a prop; 'xray' material shows inside",
+ "_params": {
+  "skin": {
+   "default": "#e8b48f"
+  },
+  "shirt": {
+   "default": "#3d7bff"
+  },
+  "pants": {
+   "default": "#2b2f3a"
+  },
+  "pose": {
+   "default": "stand"
+  },
+  "material": {
+   "default": "clay"
+  },
+  "prop_shape": {
+   "default": "blob"
+  },
+  "prop_color": {
+   "default": "#ff7ac8"
+  },
+  "prop_size": {
+   "default": 0.35
+  },
+  "react": {
+   "default": "wobble"
+  },
+  "light": {
+   "default": "bright"
+  },
+  "bg": {
+   "default": "cyan"
+  }
+ },
+ "env": {
+  "preset": "{{bg}}",
+  "floor": true,
+  "floor_color": "#9fd6e8"
+ },
+ "light": "{{light}}",
+ "camera": {
+  "pos": [
+   0.6,
+   -4.2,
+   1.5
+  ],
+  "target": [
+   0,
+   0,
+   1.15
+  ],
+  "move": "push_in",
+  "amount": 0.25,
+  "dof": 2.8
+ },
+ "objects": [
+  {
+   "name": "guy",
+   "shape": "mannequin",
+   "skin": "{{skin}}",
+   "shirt": "{{shirt}}",
+   "pants": "{{pants}}",
+   "pose": "{{pose}}",
+   "material": "{{material}}"
+  },
+  {
+   "name": "prop",
+   "shape": "{{prop_shape}}",
+   "size": "{{prop_size}}",
+   "at": [
+    0.55,
+    -0.25,
+    1.2
+   ],
+   "material": "glossy",
+   "color": "{{prop_color}}"
+  }
+ ],
+ "anims": [
+  {
+   "obj": "guy",
+   "do": "{{react}}",
+   "amount": 0.05,
+   "hz": 2
+  },
+  {
+   "obj": "prop",
+   "do": "bob",
+   "amount": 0.05,
+   "hz": 1
+  }
+ ]
+}

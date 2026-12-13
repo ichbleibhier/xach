@@ -1,0 +1,4 @@
+{"name": "kevin", "gender": 1.0, "age": 0.45, "weight": 0.55, "muscle": 0.45, "height": 0.5,
+ "african": 0.1, "asian": 0.1, "caucasian": 0.8,
+ "skin": "young_caucasian_male", "hair": "short02", "eyebrows": "eyebrow001",
+ "clothes": ["male_casualsuit01"], "rig": "mixamo"}

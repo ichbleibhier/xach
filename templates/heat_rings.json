@@ -1,0 +1,10 @@
+{"_about": "an object with glowing rings pulsing out from it (heat, sound, radiation, a smell, a shockwave)",
+ "_params": {"shape": {"default": "sphere"}, "material": {"default": "candy"}, "color": {"default": "#ffb3c7"}, "size": {"default": 1.2},
+             "ring_color": {"default": "#ff3b5c"}, "cut": {"default": ""}, "bg": {"default": "cyan"}},
+ "env": {"preset": "{{bg}}"}, "light": "bright",
+ "camera": {"pos": [0, -6, 1.0], "target": [0, 0, 0.5], "move": "push_in", "amount": 0.2, "dof": 5},
+ "objects": [
+  {"name": "thing", "shape": "{{shape}}", "material": "{{material}}", "color": "{{color}}", "size": "{{size}}", "at": [0, 0, 0.5], "cut": "{{cut}}"},
+  {"name": "waves", "shape": "rings", "color": "{{ring_color}}", "count": 6, "spread": 2.6, "at": [0, 0.25, 0.5], "rot": [90, 0, 0]}
+ ],
+ "anims": [{"obj": "thing", "do": "pulse", "amount": 0.04, "hz": 1.5}]}

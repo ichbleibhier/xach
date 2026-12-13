@@ -1,0 +1,81 @@
+{
+ "_about": "an object sits there, then blows apart into chunks (at fraction 'when')",
+ "_params": {
+  "shape": {
+   "default": "sphere"
+  },
+  "color": {
+   "default": "#7fd3ff"
+  },
+  "material": {
+   "default": "glossy"
+  },
+  "size": {
+   "default": 1.4
+  },
+  "when": {
+   "default": 0.45
+  },
+  "light": {
+   "default": "bright"
+  },
+  "bg": {
+   "default": "cyan"
+  }
+ },
+ "env": {
+  "preset": "{{bg}}"
+ },
+ "light": "{{light}}",
+ "camera": {
+  "pos": [
+   0,
+   -6,
+   1.2
+  ],
+  "target": [
+   0,
+   0,
+   0.6
+  ],
+  "move": "push_in",
+  "amount": 0.15,
+  "shake": 0.4
+ },
+ "objects": [
+  {
+   "name": "thing",
+   "shape": "{{shape}}",
+   "size": "{{size}}",
+   "at": [
+    0,
+    0,
+    0.6
+   ],
+   "material": "{{material}}",
+   "color": "{{color}}"
+  }
+ ],
+ "anims": [
+  {
+   "obj": "thing",
+   "do": "wobble",
+   "amount": 0.06,
+   "hz": 3,
+   "t": [
+    0,
+    "{{when}}"
+   ]
+  },
+  {
+   "obj": "thing",
+   "do": "shatter",
+   "t": [
+    "{{when}}",
+    1
+   ],
+   "pieces": 50,
+   "force": 3
+  }
+ ]
+}

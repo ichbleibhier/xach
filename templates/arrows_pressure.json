@@ -1,0 +1,15 @@
+{"_about": "arrows pushing in (or out) on an object: pressure, force, gas escaping, swelling",
+ "_params": {"shape": {"default": "sphere"}, "material": {"default": "organ"}, "color": {"default": "#f08a9c"}, "size": {"default": 1.4},
+             "arrow_color": {"default": "#6e1240"}, "direction": {"default": "in"}, "bg": {"default": "cyan"}},
+ "env": {"preset": "{{bg}}"}, "light": "bright",
+ "camera": {"pos": [0, -6, 0.6], "target": [0, 0, 0.5], "move": "push_in", "amount": 0.15},
+ "objects": [
+  {"name": "thing", "shape": "{{shape}}", "material": "{{material}}", "color": "{{color}}", "size": "{{size}}", "at": [0, 0, 0.5], "noise": 0.05},
+  {"name": "a1", "shape": "arrow", "color": "{{arrow_color}}", "size": 0.55, "at": [0, -0.2, 1.75], "rot": [180, 0, 0]},
+  {"name": "a2", "shape": "arrow", "color": "{{arrow_color}}", "size": 0.55, "at": [0, -0.2, -0.75], "rot": [0, 0, 0]},
+  {"name": "a3", "shape": "arrow", "color": "{{arrow_color}}", "size": 0.55, "at": [-1.25, -0.2, 0.5], "rot": [0, 90, 0]},
+  {"name": "a4", "shape": "arrow", "color": "{{arrow_color}}", "size": 0.55, "at": [1.25, -0.2, 0.5], "rot": [0, -90, 0]}
+ ],
+ "anims": [{"obj": "thing", "do": "pulse", "amount": 0.06, "hz": 2},
+           {"obj": "a1", "do": "bob", "amount": 0.08, "hz": 2}, {"obj": "a2", "do": "bob", "amount": 0.08, "hz": 2},
+           {"obj": "a3", "do": "pop_in", "t": [0, 0.2]}, {"obj": "a4", "do": "pop_in", "t": [0.05, 0.25]}]}

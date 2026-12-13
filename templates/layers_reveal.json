@@ -1,0 +1,7 @@
+{"_about": "a thing cut in half showing its coloured layers inside (jawbreaker, onion, Earth's core, skin), slow push",
+ "_params": {"colors": {"default": ["#ff8fb1", "#ffffff", "#ffd36b", "#5db8ff", "#7dff3d", "#c13dff", "#ff8a3d"]},
+             "outer_material": {"default": "candy"}, "size": {"default": 1.8}, "bg": {"default": "cyan"}, "spin": {"default": 30}},
+ "env": {"preset": "{{bg}}"}, "light": "bright",
+ "camera": {"pos": [0.8, -5.5, 1.6], "target": [0, 0, 0.4], "move": "push_in", "amount": 0.25, "dof": 4},
+ "objects": [{"name": "core", "shape": "layers", "colors": "{{colors}}", "material": "{{outer_material}}", "size": "{{size}}", "at": [0, 0, 0.4], "cut": "-y"}],
+ "anims": [{"obj": "core", "do": "rotate", "by": [0, 0, "{{spin}}"]}]}

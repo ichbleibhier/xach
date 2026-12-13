@@ -1,0 +1,106 @@
+{
+ "_about": "cut-open organ/object seen from the front with a thing inside and drifting particles (inside your body, inside a fruit)",
+ "_params": {
+  "outer_color": {
+   "default": "#e86a7a"
+  },
+  "outer_material": {
+   "default": "organ"
+  },
+  "outer_size": {
+   "default": [
+    2.4,
+    1.8,
+    2.0
+   ]
+  },
+  "thing_shape": {
+   "default": "blob"
+  },
+  "thing_color": {
+   "default": "#ff7ac8"
+  },
+  "thing_size": {
+   "default": 0.5
+  },
+  "particle_color": {
+   "default": "#d8ff3d"
+  },
+  "particles": {
+   "default": 40
+  },
+  "motion": {
+   "default": "drift"
+  },
+  "light": {
+   "default": "inside"
+  },
+  "bg": {
+   "default": "inside"
+  }
+ },
+ "env": {
+  "preset": "{{bg}}"
+ },
+ "light": "{{light}}",
+ "camera": {
+  "pos": [
+   0,
+   -5.2,
+   1.0
+  ],
+  "target": [
+   0,
+   0,
+   0.3
+  ],
+  "move": "push_in",
+  "amount": 0.3,
+  "dof": 2.8
+ },
+ "objects": [
+  {
+   "name": "outer",
+   "shape": "blob",
+   "size": "{{outer_size}}",
+   "material": "{{outer_material}}",
+   "color": "{{outer_color}}",
+   "cut": "-y",
+   "noise": 0.12
+  },
+  {
+   "name": "thing",
+   "shape": "{{thing_shape}}",
+   "size": "{{thing_size}}",
+   "at": [
+    0,
+    -0.05,
+    0.25
+   ],
+   "material": "glossy",
+   "color": "{{thing_color}}"
+  },
+  {
+   "name": "bits",
+   "shape": "swarm",
+   "count": "{{particles}}",
+   "spread": [
+    0.9,
+    0.4,
+    0.7
+   ],
+   "item_size": 0.06,
+   "color": "{{particle_color}}",
+   "material": "emissive",
+   "motion": "{{motion}}"
+  }
+ ],
+ "anims": [
+  {
+   "obj": "thing",
+   "do": "wobble",
+   "amount": 0.08,
+   "hz": 1.5
+  }
+ ]
+}

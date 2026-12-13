@@ -1,0 +1,96 @@
+{
+ "_about": "a swarm (bacteria, bees, coins, sperm, debris) circles or rains onto a central thing",
+ "_params": {
+  "target_shape": {
+   "default": "blob"
+  },
+  "target_color": {
+   "default": "#f2c4a0"
+  },
+  "target_size": {
+   "default": 1.2
+  },
+  "swarm_shape": {
+   "default": "capsule"
+  },
+  "swarm_color": {
+   "default": "#7dff3d"
+  },
+  "count": {
+   "default": 80
+  },
+  "motion": {
+   "default": "orbit"
+  },
+  "light": {
+   "default": "bright"
+  },
+  "bg": {
+   "default": "cyan"
+  }
+ },
+ "env": {
+  "preset": "{{bg}}"
+ },
+ "light": "{{light}}",
+ "camera": {
+  "pos": [
+   0,
+   -6.5,
+   1.8
+  ],
+  "target": [
+   0,
+   0,
+   0.4
+  ],
+  "move": "push_in",
+  "amount": 0.25,
+  "dof": 3.5
+ },
+ "objects": [
+  {
+   "name": "target",
+   "shape": "{{target_shape}}",
+   "size": "{{target_size}}",
+   "at": [
+    0,
+    0,
+    0.4
+   ],
+   "material": "clay",
+   "color": "{{target_color}}"
+  },
+  {
+   "name": "swarm",
+   "shape": "swarm",
+   "count": "{{count}}",
+   "spread": [
+    1.6,
+    1.6,
+    1.0
+   ],
+   "at": [
+    0,
+    0,
+    0.4
+   ],
+   "item_size": 0.12,
+   "item": {
+    "shape": "{{swarm_shape}}"
+   },
+   "color": "{{swarm_color}}",
+   "material": "glossy",
+   "motion": "{{motion}}",
+   "speed": 1.2
+  }
+ ],
+ "anims": [
+  {
+   "obj": "target",
+   "do": "pulse",
+   "amount": 0.06,
+   "hz": 2
+  }
+ ]
+}

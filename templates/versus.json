@@ -1,0 +1,136 @@
+{
+ "_about": "two things side by side with 3D labels, popping in one after the other (comparisons, before/after)",
+ "_params": {
+  "left_shape": {
+   "default": "sphere"
+  },
+  "left_color": {
+   "default": "#ff5d5d"
+  },
+  "left_label": {
+   "default": "YOU"
+  },
+  "right_shape": {
+   "default": "cube"
+  },
+  "right_color": {
+   "default": "#5db8ff"
+  },
+  "right_label": {
+   "default": "THEM"
+  },
+  "right_size": {
+   "default": 1.0
+  },
+  "light": {
+   "default": "bright"
+  },
+  "bg": {
+   "default": "cyan"
+  }
+ },
+ "env": {
+  "preset": "{{bg}}"
+ },
+ "light": "{{light}}",
+ "camera": {
+  "pos": [
+   0,
+   -7,
+   1.2
+  ],
+  "target": [
+   0,
+   0,
+   0.6
+  ],
+  "move": "push_in",
+  "amount": 0.12
+ },
+ "objects": [
+  {
+   "name": "left",
+   "shape": "{{left_shape}}",
+   "size": 1.0,
+   "at": [
+    -0.75,
+    0,
+    0.6
+   ],
+   "material": "clay",
+   "color": "{{left_color}}"
+  },
+  {
+   "name": "right",
+   "shape": "{{right_shape}}",
+   "size": "{{right_size}}",
+   "at": [
+    0.75,
+    0,
+    0.6
+   ],
+   "material": "clay",
+   "color": "{{right_color}}"
+  },
+  {
+   "name": "lt",
+   "shape": "text",
+   "text": "{{left_label}}",
+   "size": 0.32,
+   "at": [
+    -0.75,
+    -0.3,
+    -0.25
+   ],
+   "material": "emissive",
+   "color": "#ffffff"
+  },
+  {
+   "name": "rt",
+   "shape": "text",
+   "text": "{{right_label}}",
+   "size": 0.32,
+   "at": [
+    0.75,
+    -0.3,
+    -0.25
+   ],
+   "material": "emissive",
+   "color": "#ffd36b"
+  }
+ ],
+ "anims": [
+  {
+   "obj": "left",
+   "do": "pop_in",
+   "t": [
+    0,
+    0.25
+   ]
+  },
+  {
+   "obj": "lt",
+   "do": "pop_in",
+   "t": [
+    0.1,
+    0.3
+   ]
+  },
+  {
+   "obj": "right",
+   "do": "pop_in",
+   "t": [
+    0.35,
+    0.6
+   ]
+  },
+  {
+   "obj": "rt",
+   "do": "pop_in",
+   "t": [
+    0.45,
+    0.65
+   ]
+  }
+ ]
+}

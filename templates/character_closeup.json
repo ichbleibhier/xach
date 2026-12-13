@@ -1,0 +1,11 @@
+{"_about": "a realistic character (assets/characters, made with `xach character`) in close-up with a prop at the mouth or hand; cyan studio",
+ "_params": {"character": {"default": null}, "action": {"default": ""}, "prop_shape": {"default": "sphere"}, "prop_material": {"default": "candy"},
+             "prop_color": {"default": "#ffb3c7"}, "prop_size": {"default": 0.09}, "prop_at": {"default": [0, -0.17, 1.6]},
+             "bg": {"default": "cyan"}, "shot": {"default": "face"}},
+ "env": {"preset": "{{bg}}"}, "light": "bright",
+ "camera": {"pos": [0.25, -1.05, 1.66], "target": [0, 0, 1.6], "lens": 50, "move": "push_in", "amount": 0.15, "dof": 2.2},
+ "objects": [
+  {"name": "actor", "shape": "character", "character": "{{character}}", "action": "{{action}}", "height": 1.75},
+  {"name": "prop", "shape": "{{prop_shape}}", "material": "{{prop_material}}", "color": "{{prop_color}}", "size": "{{prop_size}}", "at": "{{prop_at}}"}
+ ],
+ "anims": []}
