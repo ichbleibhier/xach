@@ -21,8 +21,8 @@ Then in the project folder:
     python -m xach doctor
 
 **Realistic humans (MPFB):** open Blender > Edit > Preferences > Get Extensions > search "MPFB" > Install.
-In Blender's sidebar (N) > MPFB > Apply assets > download and load the free `makehuman_system_assets` pack
-(from static.makehumancommunity.org/mpfb/downloads.html). Then:
+Then get MPFB's free `makehuman_system_assets` pack (skins, hair, eyebrows, clothes; linked from MPFB's
+documentation / asset download page) and load it in Blender's sidebar (N) > MPFB > Apply assets > Load pack. Then:
 
     python -m xach character characters/kevin.json
 
