@@ -1,0 +1,9 @@
+models/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+projects/*/audio/
+projects/*/build/
+projects/*/shots/
+projects/*/final*.mp4
