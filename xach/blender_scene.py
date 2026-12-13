@@ -351,6 +351,11 @@ def make_shape(o, font_path=None):
     r = vec3(o.get("rot"))
     obj.rotation_euler = Euler((obj.rotation_euler.x + math.radians(r.x), obj.rotation_euler.y + math.radians(r.y),
                                 obj.rotation_euler.z + math.radians(r.z)))
+    if shape == "text":          # keep words inside the frame: shrink to max_width metres (about 85% of frame width)
+        bpy.context.view_layer.update()
+        mw = float(o.get("max_width", 1.5))
+        if obj.dimensions.x > mw:
+            obj.scale = obj.scale * (mw / obj.dimensions.x)
     if o.get("cut") and shape != "layers":
         for part in [obj] + list(obj.children_recursive):
             if part.type == "MESH" and part.data.polygons:

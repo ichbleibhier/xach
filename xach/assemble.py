@@ -80,8 +80,9 @@ def mix(pr: Project, timing: dict, sfx: dict, total: float) -> Path:
     if music and Path(music).exists():
         inputs += ["-stream_loop", "-1", "-i", music]
         mvol = float(pr.data.get("music_db", -17))
+        drop = (f"volume='if(lt(t,{sfx['music_drop']:.3f}),0.25,1)':eval=frame," if sfx.get("music_drop") else "")
         fc.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total:.3f},volume={mvol}dB,"
-                  f"afade=t=out:st={max(total - 1.2, 0):.3f}:d=1.2[mus]")
+                  f"{drop}afade=t=out:st={max(total - 1.2, 0):.3f}:d=1.2[mus]")
         fc.append("[mus][key]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[duck]")
         layers.append("[duck]")
     else:

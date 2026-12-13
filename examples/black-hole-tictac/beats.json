@@ -1,0 +1,774 @@
+{
+ "slug": "black-hole-tictac",
+ "topic": "What if you accidentally swallowed a black hole the size of a Tic Tac?",
+ "title": "What if you swallowed|a black hole?",
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_puck:0.7,am_echo:0.3",
+  "speed": 1.3
+ },
+ "music": "playful",
+ "crude": 3,
+ "censor": "none",
+ "characters": {
+  "kevin": {
+   "shape": "mannequin",
+   "skin": "#e8b48f",
+   "shirt": "#ff8a3d",
+   "pants": "#2b2f3a"
+  },
+  "hole": {
+   "shape": "sphere",
+   "material": "matte",
+   "color": "#000000"
+  },
+  "disk": {
+   "shape": "ring",
+   "material": "emissive",
+   "color": "#ff6a00",
+   "emit": 1.2,
+   "thickness": 0.06
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "text": "If you swallow a black hole the size of a Tic Tac, congrats, you just ate the whole fucking planet.",
+   "shots": [
+    {
+     "id": "b1a",
+     "scene": {
+      "env": {
+       "preset": "cyan"
+      },
+      "light": "bright",
+      "camera": {
+       "pos": [
+        0.5,
+        -3.4,
+        1.6
+       ],
+       "target": [
+        0,
+        0,
+        1.3
+       ],
+       "move": "push_in",
+       "amount": 0.25,
+       "dof": 3
+      },
+      "objects": [
+       {
+        "use": "kevin",
+        "name": "kevin"
+       },
+       {
+        "use": "hole",
+        "name": "hole",
+        "size": 0.1,
+        "at": [
+         0.08,
+         -0.32,
+         1.52
+        ]
+       },
+       {
+        "use": "disk",
+        "name": "disk",
+        "size": 0.2,
+        "at": [
+         0.08,
+         -0.32,
+         1.52
+        ],
+        "rot": [
+         70,
+         0,
+         0
+        ]
+       }
+      ],
+      "anims": [
+       {
+        "obj": "kevin",
+        "do": "bob",
+        "amount": 0.03,
+        "hz": 1.5
+       },
+       {
+        "obj": "disk",
+        "do": "spin",
+        "by": [
+         0,
+         0,
+         720
+        ]
+       },
+       {
+        "obj": "hole",
+        "do": "move",
+        "to": [
+         0.02,
+         -0.2,
+         1.55
+        ],
+        "t": [
+         0.5,
+         1
+        ],
+        "ease": "in"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b1b",
+     "template": "space_planet",
+     "with": {
+      "moon_size": 0.15,
+      "moon_color": "#111111"
+     },
+     "impact": true
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "text": "You see, a black hole that tiny still weighs as much as the entire Earth,",
+   "shots": [
+    {
+     "id": "b2a",
+     "template": "versus",
+     "with": {
+      "left_shape": "sphere",
+      "left_color": "#050505",
+      "left_label": "TIC TAC",
+      "right_shape": "sphere",
+      "right_color": "#3d7bff",
+      "right_label": "EARTH",
+      "right_size": 1.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "text": "so the second it hits your {tongue|BALLS}, [moans] your whole goddamn body gets slurped down your own throat like a wet noodle.",
+   "shots": [
+    {
+     "id": "b3a",
+     "scene": {
+      "env": {
+       "preset": "dark"
+      },
+      "light": "horror",
+      "camera": {
+       "pos": [
+        0,
+        -6,
+        1.2
+       ],
+       "target": [
+        0,
+        0,
+        0.9
+       ],
+       "move": "push_in",
+       "amount": 0.35,
+       "shake": 0.3
+      },
+      "objects": [
+       {
+        "use": "hole",
+        "name": "hole",
+        "size": 0.5,
+        "at": [
+         0,
+         0.5,
+         0.9
+        ]
+       },
+       {
+        "use": "disk",
+        "name": "disk",
+        "size": 1.6,
+        "at": [
+         0,
+         0.5,
+         0.9
+        ],
+        "rot": [
+         75,
+         0,
+         0
+        ]
+       },
+       {
+        "name": "dust",
+        "shape": "swarm",
+        "count": 120,
+        "spread": [
+         1.4,
+         0.3,
+         1.4
+        ],
+        "at": [
+         0,
+         0.5,
+         0.9
+        ],
+        "item_size": 0.05,
+        "material": "emissive",
+        "color": "#ffb36b",
+        "motion": "orbit",
+        "speed": 2.5
+       },
+       {
+        "use": "kevin",
+        "name": "kevin",
+        "at": [
+         -1.1,
+         0,
+         0.1
+        ],
+        "rot": [
+         0,
+         30,
+         -20
+        ]
+       }
+      ],
+      "anims": [
+       {
+        "obj": "kevin",
+        "do": "scale",
+        "to": [
+         0.35,
+         0.35,
+         2.4
+        ],
+        "t": [
+         0.1,
+         0.8
+        ],
+        "ease": "in"
+       },
+       {
+        "obj": "kevin",
+        "do": "move",
+        "to": [
+         0,
+         0.5,
+         0.9
+        ],
+        "t": [
+         0.2,
+         1
+        ],
+        "ease": "in"
+       },
+       {
+        "obj": "disk",
+        "do": "spin",
+        "by": [
+         0,
+         0,
+         540
+        ]
+       }
+      ]
+     },
+     "impact": true
+    },
+    {
+     "id": "b3b",
+     "template": "text_slam",
+     "with": {
+      "text": "SLURP",
+      "color": "#ff7ac8",
+      "bg": "pink"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "text": "Scientists call this {spaghettification|GETTING RAILED}, and yes, that's the real fucking word.",
+   "shots": [
+    {
+     "id": "b4a",
+     "scene": {
+      "env": {
+       "preset": "space"
+      },
+      "light": "space",
+      "camera": {
+       "pos": [
+        0,
+        -6.5,
+        1.0
+       ],
+       "target": [
+        0,
+        0,
+        0.6
+       ],
+       "move": "orbit",
+       "amount": 0.3
+      },
+      "objects": [
+       {
+        "use": "hole",
+        "name": "hole",
+        "size": 0.45,
+        "at": [
+         0,
+         0,
+         0.6
+        ]
+       },
+       {
+        "use": "disk",
+        "name": "disk",
+        "size": 1.4,
+        "at": [
+         0,
+         0,
+         0.6
+        ],
+        "rot": [
+         75,
+         0,
+         0
+        ]
+       },
+       {
+        "name": "noodle",
+        "shape": "tube",
+        "radius": 0.07,
+        "material": "skin",
+        "color": "#e8b48f",
+        "points": [
+         [
+          -1.6,
+          -0.3,
+          2.2
+         ],
+         [
+          -0.9,
+          -0.2,
+          1.9
+         ],
+         [
+          -1.0,
+          0,
+          1.0
+         ],
+         [
+          -0.4,
+          0.1,
+          0.4
+         ],
+         [
+          0,
+          0,
+          0.6
+         ]
+        ]
+       }
+      ],
+      "anims": [
+       {
+        "obj": "noodle",
+        "do": "grow",
+        "t": [
+         0,
+         0.7
+        ]
+       },
+       {
+        "obj": "disk",
+        "do": "spin",
+        "by": [
+         0,
+         0,
+         360
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "text": "[music] Then the house goes in. Then your neighbor Steve. Then the entire Earth folds in on itself and gets sucked into your {stomach|DMs}.",
+   "shots": [
+    {
+     "id": "b5a",
+     "scene": {
+      "env": {
+       "preset": "cyan"
+      },
+      "light": "bright",
+      "camera": {
+       "pos": [
+        0,
+        -7,
+        1.2
+       ],
+       "target": [
+        0,
+        0,
+        0.8
+       ],
+       "move": "push_in",
+       "amount": 0.2,
+       "shake": 0.4
+      },
+      "objects": [
+       {
+        "use": "hole",
+        "name": "hole",
+        "size": 0.35,
+        "at": [
+         0.6,
+         0.4,
+         0.9
+        ]
+       },
+       {
+        "use": "disk",
+        "name": "disk",
+        "size": 1.1,
+        "at": [
+         0.6,
+         0.4,
+         0.9
+        ],
+        "rot": [
+         75,
+         0,
+         0
+        ]
+       },
+       {
+        "name": "walls",
+        "shape": "cube",
+        "size": [
+         1.0,
+         0.8,
+         0.7
+        ],
+        "at": [
+         -0.7,
+         0,
+         0.35
+        ],
+        "material": "clay",
+        "color": "#f2e2c4"
+       },
+       {
+        "name": "roof",
+        "shape": "cone",
+        "size": [
+         1.2,
+         1.0,
+         0.6
+        ],
+        "at": [
+         0,
+         0,
+         0.62
+        ],
+        "material": "clay",
+        "color": "#c0392b",
+        "parent": "walls"
+       }
+      ],
+      "anims": [
+       {
+        "obj": "walls",
+        "do": "move",
+        "to": [
+         0.6,
+         0.4,
+         0.9
+        ],
+        "t": [
+         0.15,
+         0.9
+        ],
+        "ease": "in"
+       },
+       {
+        "obj": "walls",
+        "do": "scale",
+        "to": 0.02,
+        "t": [
+         0.5,
+         0.95
+        ],
+        "ease": "in"
+       },
+       {
+        "obj": "walls",
+        "do": "rotate",
+        "by": [
+         0,
+         220,
+         90
+        ],
+        "t": [
+         0.15,
+         0.9
+        ]
+       },
+       {
+        "obj": "disk",
+        "do": "spin",
+        "by": [
+         0,
+         0,
+         540
+        ]
+       }
+      ]
+     },
+     "impact": true
+    },
+    {
+     "id": "b5b",
+     "scene": {
+      "env": {
+       "preset": "cyan"
+      },
+      "light": "bright",
+      "camera": {
+       "pos": [
+        0,
+        -6,
+        1.3
+       ],
+       "target": [
+        0,
+        0,
+        1.0
+       ],
+       "move": "push_in",
+       "amount": 0.2
+      },
+      "objects": [
+       {
+        "name": "steve",
+        "shape": "mannequin",
+        "shirt": "#2ecc71",
+        "skin": "#c68e6a",
+        "pose": "arms_up",
+        "at": [
+         -0.8,
+         0,
+         0.1
+        ]
+       },
+       {
+        "name": "label",
+        "shape": "text",
+        "text": "STEVE",
+        "size": 0.35,
+        "at": [
+         -0.8,
+         -0.2,
+         2.2
+        ],
+        "material": "emissive",
+        "color": "#ffffff"
+       },
+       {
+        "use": "hole",
+        "name": "hole",
+        "size": 0.35,
+        "at": [
+         0.8,
+         0.3,
+         1.0
+        ]
+       },
+       {
+        "use": "disk",
+        "name": "disk",
+        "size": 1.1,
+        "at": [
+         0.8,
+         0.3,
+         1.0
+        ],
+        "rot": [
+         75,
+         0,
+         0
+        ]
+       }
+      ],
+      "anims": [
+       {
+        "obj": "steve",
+        "do": "move",
+        "to": [
+         0.8,
+         0.3,
+         0.6
+        ],
+        "t": [
+         0.25,
+         1
+        ],
+        "ease": "in"
+       },
+       {
+        "obj": "steve",
+        "do": "rotate",
+        "by": [
+         0,
+         360,
+         0
+        ],
+        "t": [
+         0.25,
+         1
+        ]
+       },
+       {
+        "obj": "steve",
+        "do": "scale",
+        "to": 0.05,
+        "t": [
+         0.6,
+         1
+        ],
+        "ease": "in"
+       },
+       {
+        "obj": "label",
+        "do": "pop_in",
+        "t": [
+         0,
+         0.15
+        ]
+       },
+       {
+        "obj": "label",
+        "do": "pop_out",
+        "t": [
+         0.3,
+         0.45
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "b5c",
+     "template": "explode",
+     "with": {
+      "shape": "sphere",
+      "color": "#3d7bff",
+      "material": "clay",
+      "size": 1.8,
+      "when": 0.35,
+      "bg": "cyan"
+     },
+     "impact": true
+    }
+   ]
+  },
+  {
+   "id": "b6",
+   "text": "In less than an hour, the whole planet is crushed into a Tic Tac-sized ball of absolute dogshit, [moans] floating through space, and somewhere inside it, is you, still hungry.",
+   "shots": [
+    {
+     "id": "b6a",
+     "scene": {
+      "env": {
+       "preset": "space"
+      },
+      "light": "space",
+      "camera": {
+       "pos": [
+        0,
+        -2.2,
+        0.3
+       ],
+       "target": [
+        0,
+        0,
+        0.3
+       ],
+       "move": "pull_out",
+       "amount": 1.5
+      },
+      "objects": [
+       {
+        "use": "hole",
+        "name": "marble",
+        "size": 0.12,
+        "at": [
+         0,
+         0,
+         0.3
+        ],
+        "material": "glossy",
+        "color": "#0a0a0a"
+       },
+       {
+        "use": "disk",
+        "name": "disk",
+        "size": 0.3,
+        "at": [
+         0,
+         0,
+         0.3
+        ],
+        "rot": [
+         75,
+         0,
+         0
+        ],
+        "emit": 1.5
+       }
+      ],
+      "anims": [
+       {
+        "obj": "marble",
+        "do": "spin",
+        "by": [
+         0,
+         0,
+         90
+        ]
+       },
+       {
+        "obj": "disk",
+        "do": "spin",
+        "by": [
+         0,
+         0,
+         360
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "b6b",
+     "template": "text_slam",
+     "with": {
+      "text": "STILL HUNGRY",
+      "color": "#ffd36b",
+      "size": 0.5
+     }
+    }
+   ]
+  }
+ ]
+}

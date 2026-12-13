@@ -77,10 +77,27 @@ def plan(pr: Project, timing: dict, durs: dict) -> list:
                 bt = beat_t[b["id"]]
                 t = bt["start"] + (bt["end"] - bt["start"]) * float(x.get("at", 0))
             cues.append((t, name, float(x.get("gain", -4))))
+    # [cue] markers in the narration that the voice did not perform ([music], [boom], [fart] ...)
+    markers = pr.data.get("sfx_markers", {})
+    for w in timing.get("words", []):
+        if "cue" not in w or "end" in w:
+            continue
+        c = w["cue"]
+        if c == "music":
+            need("boom", AUTO["boom"])
+            cues.append((w["start"], "boom", -5))
+            DROPS.append(w["start"])
+            continue
+        need(c, markers.get(c, {"want": c.replace("_", " ")}))
+        cues.append((w["start"], c, -5))
     return sorted(cues), specs
 
 
+DROPS = []
+
+
 def make(pr: Project, timing: dict, durs: dict) -> dict:
+    DROPS.clear()
     cues, specs = plan(pr, timing, durs)
     out_dir = pr.p("audio", "sfx", "x").parent
     music = pr.data.get("music", "playful")
@@ -108,7 +125,7 @@ def make(pr: Project, timing: dict, durs: dict) -> dict:
     if music and music != "none":
         music_file = Path(pr.dir, str(music)) if Path(pr.dir, str(music)).exists() else out_dir / "_music.wav"
     files = {e["name"]: str(out_dir / f"{e['name']}.wav") for e in entries if e["name"] != "_music"}
-    result = {"cues": [{"t": round(t, 3), "name": n, "gain": g, "file": files[n]} for t, n, g in cues if n in files],
+    result = {"music_drop": min(DROPS) if DROPS else None, "cues": [{"t": round(t, 3), "name": n, "gain": g, "file": files[n]} for t, n, g in cues if n in files],
               "music": str(music_file) if music_file else None}
     save_json(pr.p("build", "sfx.json"), result)
     log(f"sfx: {len(result['cues'])} cues, {len(files)} sounds ({made} rendered), music {music or 'none'}")

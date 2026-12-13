@@ -10,7 +10,7 @@ from .util import ROOT, die, load_json
 TEMPLATES = ROOT / "templates"
 
 MOTIONS = {"push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down", "static", "orbit"}
-DEFAULT_VOICE = {"engine": "kokoro", "voice": "am_michael", "speed": 1.12}
+DEFAULT_VOICE = {"engine": "kokoro", "voice": "am_puck:0.7,am_echo:0.3", "speed": 1.3}
 
 
 @dataclass
@@ -41,9 +41,38 @@ class Project:
         return {**DEFAULT_VOICE, **self.data.get("voice", {})}
 
 
+MARKUP = re.compile(r"\{([^{}|]+)\|([^{}]+)\}([^\s{\[*]*)|\[(\w+)\]|\*([^*]+)\*([^\s{\[*]*)|(\S+)")
+
+
+def tokens(text: str) -> list:
+    """Narration markup -> tokens.
+      {spoken|CAPTION}  the voice says 'spoken', the caption shows 'CAPTION' (troll captions, styled like any word)
+      *word*            highlighted caption word
+      [moans] [music]   a cue at that moment (any [name]: a sound named in sfx_markers or a file in assets/sfx/)
+    Each token: {"say": word, "cap": caption text or "" (hidden), "hi": bool} or {"cue": name}."""
+    out = []
+    for m in MARKUP.finditer(text):
+        spoken, cap, p1, cue, hi, p2, word = m.groups()
+        if cue:
+            out.append({"cue": cue.lower()})
+        elif spoken:
+            ws = spoken.split()
+            ws[-1] += p1 or ""
+            # troll captions look exactly like every other word: no highlight, nothing that gives it away
+            out.append({"say": ws[0], "cap": cap.strip() + (p1 or ""), "hi": False})
+            out += [{"say": w, "cap": "", "hi": False} for w in ws[1:]]
+        elif hi:
+            ws = hi.split()
+            ws[-1] += p2 or ""
+            out += [{"say": w, "cap": w, "hi": True} for w in ws]
+        else:
+            out.append({"say": word, "cap": word, "hi": False})
+    return out
+
+
 def plain(text: str) -> str:
-    """Narration without caption markup (*highlight*)."""
-    return re.sub(r"\*([^*]+)\*", r"\1", text).strip()
+    """What the voice says: markup removed."""
+    return " ".join(t["say"] for t in tokens(text) if "say" in t).strip()
 
 
 def load(path: str | Path) -> Project:

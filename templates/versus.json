@@ -36,7 +36,7 @@
  "camera": {
   "pos": [
    0,
-   -7,
+   -7.5,
    1.2
   ],
   "target": [
@@ -51,9 +51,9 @@
   {
    "name": "left",
    "shape": "{{left_shape}}",
-   "size": 1.0,
+   "size": 0.9,
    "at": [
-    -0.75,
+    -0.62,
     0,
     0.6
    ],
@@ -65,7 +65,7 @@
    "shape": "{{right_shape}}",
    "size": "{{right_size}}",
    "at": [
-    0.75,
+    0.62,
     0,
     0.6
    ],
@@ -76,27 +76,29 @@
    "name": "lt",
    "shape": "text",
    "text": "{{left_label}}",
-   "size": 0.32,
+   "size": 0.24,
    "at": [
-    -0.75,
+    -0.62,
     -0.3,
     -0.25
    ],
    "material": "emissive",
-   "color": "#ffffff"
+   "color": "#ffffff",
+   "max_width": 1.1
   },
   {
    "name": "rt",
    "shape": "text",
    "text": "{{right_label}}",
-   "size": 0.32,
+   "size": 0.24,
    "at": [
-    0.75,
+    0.62,
     -0.3,
     -0.25
    ],
    "material": "emissive",
-   "color": "#ffd36b"
+   "color": "#ffd36b",
+   "max_width": 1.1
   }
  ],
  "anims": [

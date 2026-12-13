@@ -18,11 +18,11 @@ from pathlib import Path
 
 import numpy as np
 
-from .project import Project, plain
+from .project import Project, plain, tokens
 from .util import ROOT, die, digest, duration, ffmpeg, log, save_json, load_json
 
 SR = 24000
-GAP = 0.10          # silence between beats, seconds (short-form pacing: keep it tight)
+GAP = 0.04          # silence between beats, seconds (short-form pacing: keep it tight)
 KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 
 
@@ -116,75 +116,112 @@ def tts_command(text: str, out: Path, cfg: dict) -> None:
 ENGINES = {"kokoro": tts_kokoro, "elevenlabs": tts_elevenlabs, "command": tts_command}
 
 
+# cues the narrator performs: spoken by the same voice unless assets/sfx/<cue>/ holds your own clips
+VOICE_CUES = {"moans": "Mmmmmh... ahhhh.", "moan": "Mmmmmh... ahhhh.", "laughs": "Hahahaha.", "screams": "Aaaaaaah!",
+              "sighs": "Haaaahh.", "gasps": "Huhhh!", "burps": "Brrrrraaap."}
+
+
 def speakable(text: str) -> str:
-    t = plain(text)
-    t = t.replace("%", " percent").replace("&", " and ")
-    return re.sub(r"\s+", " ", t)
+    t = text.replace("%", " percent").replace("&", " and ")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def segments(text: str) -> list:
+    """A beat split at voice cues: [{"text": ..., "toks": [...]}, {"cue": "moans"}, ...]; other cues ride along."""
+    out, cur = [], []
+    for t in tokens(text):
+        if "cue" in t and (t["cue"] in VOICE_CUES or _cue_files(t["cue"])):
+            if cur:
+                out.append({"toks": cur})
+            out.append({"cue": t["cue"]})
+            cur = []
+        else:
+            cur.append(t)
+    if cur:
+        out.append({"toks": cur})
+    return out
+
+
+def _cue_files(cue: str) -> list:
+    d = ROOT / "assets" / "sfx" / cue
+    return sorted(p for p in d.glob("*") if p.suffix.lower() in (".wav", ".mp3", ".ogg", ".flac")) if d.is_dir() else []
+
+
+def _trimmed(src_fn, out: Path, key: str, force: bool) -> np.ndarray:
+    stamp = out.with_suffix(".key")
+    if force or not out.exists() or not stamp.exists() or stamp.read_text() != key:
+        raw = out.with_name(out.stem + "_raw.wav")
+        src_fn(raw)
+        ffmpeg(["-i", raw, "-ac", "1", "-ar", SR, "-af",
+                "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                "silenceremove=start_periods=1:start_threshold=-45dB,areverse", out])
+        raw.unlink(missing_ok=True)
+        stamp.write_text(key)
+    return _read_wav(out)
 
 
 def make(pr: Project, force: bool = False) -> dict:
     cfg = pr.voice
     fn = ENGINES.get(cfg["engine"]) or die(f"unknown voice engine {cfg['engine']}")
-    pieces, beats_t, t, made = [], [], 0.0, 0
+    pieces, beats_t, words_out, t = [], [], [], 0.0
+    cue_n = 0
     for b in pr.beats:
-        out = pr.p("audio", f"vo_{b['id']}.wav")
-        key = digest(cfg, speakable(b["text"]))
-        stamp = out.with_suffix(".key")
-        if force or not out.exists() or not stamp.exists() or stamp.read_text() != key:
-            raw = out.with_name(out.stem + "_raw.wav")
-            fn(speakable(b["text"]), raw, cfg)
-            ffmpeg(["-i", raw, "-ac", "1", "-ar", SR, "-af",
-                    "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
-                    "silenceremove=start_periods=1:start_threshold=-45dB,areverse", out])
-            raw.unlink(missing_ok=True)
-            stamp.write_text(key)
-            made += 1
-        a = _read_wav(out)
-        d = len(a) / SR
-        beats_t.append({"id": b["id"], "start": round(t, 3), "end": round(t + d, 3)})
-        pieces += [a, np.zeros(int(GAP * SR), np.float32)]
-        t += d + GAP
+        b0 = t
+        for si, seg in enumerate(segments(b["text"])):
+            out = pr.p("audio", "seg", f"{b['id']}_{si}.wav")
+            if "cue" in seg:
+                files = _cue_files(seg["cue"])
+                if files:
+                    f = files[cue_n % len(files)]
+                    a = _trimmed(lambda raw, f=f: ffmpeg(["-i", f, raw]), out, digest(str(f), f), force)
+                else:
+                    line = VOICE_CUES[seg["cue"]]
+                    c2 = {**cfg, "speed": max(0.7, float(cfg.get("speed", 1.2)) * 0.75)}
+                    a = _trimmed(lambda raw: fn(line, raw, c2), out, digest(c2, line), force)
+                cue_n += 1
+                words_out.append({"cue": seg["cue"], "beat": b["id"], "start": round(t, 3), "end": round(t + len(a) / SR, 3)})
+            else:
+                text = speakable(" ".join(x["say"] for x in seg["toks"] if "say" in x))
+                a = _trimmed(lambda raw: fn(text, raw, cfg), out, digest(cfg, text), force)
+                _spread(seg["toks"], b["id"], t, t + len(a) / SR, words_out)
+            pieces.append(a)
+            t += len(a) / SR
+        beats_t.append({"id": b["id"], "start": round(b0, 3), "end": round(t, 3)})
+        pieces.append(np.zeros(int(GAP * SR), np.float32))
+        t += GAP
     vo = pr.p("audio", "vo.wav")
     _write_wav(vo, np.concatenate(pieces) if pieces else np.zeros(1, np.float32), SR)
-    timing = {"duration": round(t, 3), "beats": beats_t, "words": words(pr, vo, beats_t)}
+    _refine_with_whisper(vo, words_out)
+    timing = {"duration": round(t, 3), "beats": beats_t, "words": words_out}
     save_json(pr.p("build", "timing.json"), timing)
-    log(f"voice: {len(pr.beats)} beats ({made} new), {t:.1f} s, engine {cfg['engine']}/{cfg.get('voice', cfg.get('voice_id', ''))}")
+    log(f"voice: {len(pr.beats)} beats, {t:.1f} s, engine {cfg['engine']}/{cfg.get('voice', cfg.get('voice_id', ''))}")
     if t > 62:
-        log(f"warning: {t:.0f} s is long for a short; trim the script (aim 35-55 s)")
+        log(f"warning: {t:.0f} s is long for a short; trim the script (aim 30-50 s)")
     return timing
 
 
-def words(pr: Project, vo: Path, beats_t: list) -> list:
-    """Word timings. faster-whisper (exact) when installed, else spread over each beat by length (close enough
-    for 1-3 word caption groups)."""
-    tokens = []           # (word as written with markup, beat id)
-    for b in pr.beats:
-        for w in re.findall(r"\*[^*]+\*|\S+", b["text"]):
-            if w.startswith("*"):
-                inner = w.strip("*").split()
-                tokens += [("*" + x + "*", b["id"]) for x in inner]
-            else:
-                tokens.append((w, b["id"]))
+def _spread(toks: list, beat: str, t0: float, t1: float, out: list) -> None:
+    """Spread a segment's words over its audio by length; non-voice cues ([music]) land where they sit."""
+    said = [x for x in toks if "say" in x]
+    weights = [max(len(re.sub(r"\W", "", x["say"])), 2) + (3 if re.search(r"[,.!?;:]$", x["say"]) else 0) for x in said]
+    tot = sum(weights) or 1
+    tt, wi = t0, 0
+    for x in toks:
+        if "cue" in x:
+            out.append({"cue": x["cue"], "beat": beat, "start": round(tt, 3)})
+            continue
+        d = (t1 - t0) * weights[wi] / tot
+        wi += 1
+        out.append({"w": x["cap"], "say": x["say"], "hi": x["hi"], "beat": beat, "start": round(tt, 3), "end": round(tt + d, 3)})
+        tt += d
+
+
+def _refine_with_whisper(vo: Path, words_out: list) -> None:
     exact = _whisper_words(vo)
-    out = []
-    if exact and abs(len(exact) - len(tokens)) <= max(2, len(tokens) // 20):
-        # align by index; whisper's own spelling is dropped, the script's spelling and markup are kept
-        for i, (w, bid) in enumerate(tokens):
-            s, e = exact[min(i, len(exact) - 1)]
-            out.append({"w": w, "beat": bid, "start": round(s, 3), "end": round(e, 3)})
-        return out
-    bt = {b["id"]: b for b in beats_t}
-    for b in pr.beats:
-        ws = [w for w, bid in tokens if bid == b["id"]]
-        weights = [max(len(re.sub(r"\W", "", w)), 2) + (3 if re.search(r"[,.!?;:]$", w) else 0) for w in ws]
-        span = bt[b["id"]]["end"] - bt[b["id"]]["start"]
-        t = bt[b["id"]]["start"]
-        tot = sum(weights) or 1
-        for w, k in zip(ws, weights):
-            d = span * k / tot
-            out.append({"w": w, "beat": b["id"], "start": round(t, 3), "end": round(t + d, 3)})
-            t += d
-    return out
+    said = [w for w in words_out if "say" in w]
+    if exact and len(exact) == len(said):
+        for w, (s, e) in zip(said, exact):
+            w["start"], w["end"] = round(s, 3), round(e, 3)
 
 
 def _whisper_words(vo: Path):
